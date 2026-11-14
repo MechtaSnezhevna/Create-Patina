@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Fan processing catalyst tags**: `#createpatina:fan_processing_catalysts/honeying` (block and fluid tags) now drive bulk-waxing fan detection, mirroring Create's `#create:fan_processing_catalysts/*`. Honey fluids are still catalysts by default; ordinary blocks such as `minecraft:honey_block` (also added to `#create:fan_transparent`) and other fluids can now act as catalysts through the tags.
 
+### Fixed
+
+#### Interactions
+
+- Stock links can now interact normally with packager.
+
 ## 1.1.2 - 2026-09-09
 
 ### Added
