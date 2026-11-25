@@ -68,42 +68,67 @@ public class PatinaConfig {
 
         PUMP_STRESS_IMPACT_EXPOSED = builder
                 .translation("createpatina.config.pump_stress_impact_exposed")
-                .comment("The Mechanical Pump's stress impact in SU at the exposed stage. Reference: the unaffected pump consumes 4.0 SU. Applies only while Enable Oxidized Component Stress Penalty is true.")
+                .comment(pumpStressImpactComment("exposed"))
                 .define("pumpStressImpactExposed", 4.4);
         PUMP_STRESS_IMPACT_WEATHERED = builder
                 .translation("createpatina.config.pump_stress_impact_weathered")
-                .comment("The Mechanical Pump's stress impact in SU at the weathered stage. Reference: the unaffected pump consumes 4.0 SU. Applies only while Enable Oxidized Component Stress Penalty is true.")
+                .comment(pumpStressImpactComment("weathered"))
                 .define("pumpStressImpactWeathered", 5.0);
         PUMP_STRESS_IMPACT_OXIDIZED = builder
                 .translation("createpatina.config.pump_stress_impact_oxidized")
-                .comment("The Mechanical Pump's stress impact in SU at the oxidized stage. Reference: the unaffected pump consumes 4.0 SU. Applies only while Enable Oxidized Component Stress Penalty is true.")
+                .comment(pumpStressImpactComment("oxidized"))
                 .define("pumpStressImpactOxidized", 6.0);
 
         PUMP_HEAD_EXPOSED = builder
                 .translation("createpatina.config.pump_head_exposed")
-                .comment("The Mechanical Pump's head at the exposed stage: the maximum height in blocks it can lift fluids, independent of its speed. Reference: the unaffected pump has a head of 16 (Create's default pump range). Applies only while Enable Oxidized Component Stress Penalty is true.")
+                .comment(pumpHeadComment("exposed"))
                 .define("pumpHeadExposed", 14);
         PUMP_HEAD_WEATHERED = builder
                 .translation("createpatina.config.pump_head_weathered")
-                .comment("The Mechanical Pump's head at the weathered stage: the maximum height in blocks it can lift fluids, independent of its speed. Reference: the unaffected pump has a head of 16 (Create's default pump range). Applies only while Enable Oxidized Component Stress Penalty is true.")
+                .comment(pumpHeadComment("weathered"))
                 .define("pumpHeadWeathered", 12);
         PUMP_HEAD_OXIDIZED = builder
                 .translation("createpatina.config.pump_head_oxidized")
-                .comment("The Mechanical Pump's head at the oxidized stage: the maximum height in blocks it can lift fluids, independent of its speed. Reference: the unaffected pump has a head of 16 (Create's default pump range). Applies only while Enable Oxidized Component Stress Penalty is true.")
+                .comment(pumpHeadComment("oxidized"))
                 .define("pumpHeadOxidized", 10);
 
         STEAM_ENGINE_STRESS_EXPOSED = builder
                 .translation("createpatina.config.steam_engine_stress_exposed")
-                .comment("The Steam Engine's stress capacity at the exposed stage (the same unit Create uses; generated stress scales with speed and efficiency). Reference: the unaffected engine has a capacity of 1024. Applies only while Enable Oxidized Component Stress Penalty is true.")
+                .comment(steamEngineStressComment("exposed"))
                 .define("steamEngineStressExposed", 920.0);
         STEAM_ENGINE_STRESS_WEATHERED = builder
                 .translation("createpatina.config.steam_engine_stress_weathered")
-                .comment("The Steam Engine's stress capacity at the weathered stage (the same unit Create uses; generated stress scales with speed and efficiency). Reference: the unaffected engine has a capacity of 1024. Applies only while Enable Oxidized Component Stress Penalty is true.")
+                .comment(steamEngineStressComment("weathered"))
                 .define("steamEngineStressWeathered", 820.0);
         STEAM_ENGINE_STRESS_OXIDIZED = builder
                 .translation("createpatina.config.steam_engine_stress_oxidized")
-                .comment("The Steam Engine's stress capacity at the oxidized stage (the same unit Create uses; generated stress scales with speed and efficiency). Reference: the unaffected engine has a capacity of 1024. Applies only while Enable Oxidized Component Stress Penalty is true.")
+                .comment(steamEngineStressComment("oxidized"))
                 .define("steamEngineStressOxidized", 665.0);
+    }
+
+    /**
+     * Shared suffix appended to every per-stage penalty value: the values are only consulted
+     * while the master switch is enabled, so each tooltip ends with the same reminder.
+     */
+    private static final String STRESS_PENALTY_ONLY =
+            " Applies only while Enable Oxidized Component Stress Penalty is true.";
+
+    private static String pumpStressImpactComment(String stage) {
+        return "The Mechanical Pump's stress impact in SU at the " + stage
+                + " stage. Reference: the unaffected pump consumes 4.0 SU." + STRESS_PENALTY_ONLY;
+    }
+
+    private static String pumpHeadComment(String stage) {
+        return "The Mechanical Pump's head at the " + stage
+                + " stage: the maximum height in blocks it can lift fluids."
+                + " Reference: the unaffected pump has a head of 16 blocks."
+                + STRESS_PENALTY_ONLY;
+    }
+
+    private static String steamEngineStressComment(String stage) {
+        return "The Steam Engine's stress capacity at the " + stage
+                + " stage."
+                + " Reference: the unaffected engine has a capacity of 1024." + STRESS_PENALTY_ONLY;
     }
 
     public boolean isOxidizedComponentStressPenaltyEnabled() {
