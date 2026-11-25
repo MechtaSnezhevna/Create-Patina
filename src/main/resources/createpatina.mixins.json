@@ -12,6 +12,8 @@
     "PackagerBlockEntityMixin",
     "PackagerBlockMixin",
     "PortableStorageInterfaceMovementMixin",
+    "PoweredShaftBlockEntityMixin",
+    "PumpBlockEntityMixin",
     "SpoutBlockEntityMixin",
     "SteamEngineBlockEntityMixin",
     "WhistleBlockUsageMixin",

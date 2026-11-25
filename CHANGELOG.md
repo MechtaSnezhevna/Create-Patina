@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+#### Configs
+
+- **Enable Oxidized Component Stress Penalty**: If true, weathering variants of the Mechanical Pump consume more stress and push fluids less far, and weathering variants of the Steam Engine generate less stress, scaling with their oxidation stage. Per-stage values are stored in the server config, with the unaffected reference shown in each config tooltip.
+
 #### Tags
 
 - **Fan processing catalyst tags**: `#createpatina:fan_processing_catalysts/honeying` (block and fluid tags) now drive bulk-waxing fan detection, mirroring Create's `#create:fan_processing_catalysts/*`. Honey fluids are still catalysts by default; ordinary blocks such as `minecraft:honey_block` (also added to `#create:fan_transparent`) and other fluids can now act as catalysts through the tags.

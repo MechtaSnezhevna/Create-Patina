@@ -38,6 +38,7 @@ import com.simibubi.create.foundation.block.ItemUseOverrides;
 import com.simibubi.create.foundation.data.*;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import io.github.mechtasnezhevna.createpatina.CreatePatina;
+import io.github.mechtasnezhevna.createpatina.PatinaConfig;
 import io.github.mechtasnezhevna.createpatina.block.*;
 import io.github.mechtasnezhevna.createpatina.registry.DataGen.model.*;
 import io.github.mechtasnezhevna.createpatina.registry.util.PatinaSet;
@@ -125,7 +126,8 @@ public class BlockRegistry {
                             );
                     })
                     .onRegister(CreateRegistrate.blockModel(() -> PipeAttachmentModel::withAO))
-                    .transform(PatinaStress.setImpact(4.0d))
+                    .onRegister(block -> BlockStressValues.IMPACTS.register(block,
+                            () -> PatinaConfig.CONFIG.getPumpStressImpact(type)))
                     .item()
                     .model((c,p) -> {
                         String name = c.getName();
@@ -397,7 +399,8 @@ public class BlockRegistry {
                     .transform(pickaxeOnly())
                     .blockstate((c, p) ->
                             WeatheringSteamEngineGenerator.genModel(c, p, type))
-                    .transform(PatinaStress.setCapacity(1024.0))
+                    .onRegister(block -> BlockStressValues.CAPACITIES.register(block,
+                            () -> PatinaConfig.CONFIG.getSteamEngineStress(type)))
                     .onRegister(BlockStressValues.setGeneratorSpeed(64, true))
                     .item()
                     .model((c, p) ->
