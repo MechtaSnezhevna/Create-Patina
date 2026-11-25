@@ -241,6 +241,11 @@
   "item.createpatina.patina_clock.tooltip.behaviour1": "Advances it to the next _weathering_ stage",
   "item.createpatina.patina_clock.tooltip.condition2": "R-Click and Hold",
   "item.createpatina.patina_clock.tooltip.behaviour2": "Opens the _Weathering Interface_ to freely pick any _oxidation_ and _waxing_ state",
+  "item.createpatina.patina_clock.tooltip.condition3": "When its durability runs out",
+  "item.createpatina.patina_clock.tooltip.behaviour3": "It never breaks; first fill it with _100 mB of Water_, then with _100 mB of Honey_ to restore _128 durability_",
+
+  "message.createpatina.patina_clock.need_charge": "Patina Clock has no durability left! Fill it with 100 mB of Water then with 100 mB of Honey to recharge.",
+  "message.createpatina.patina_clock.next_honey": "Next: fill it with 100 mB of Honey",
 
   "gui.createpatina.patina_clock.title": "Adjust Weathering State",
   "gui.createpatina.patina_clock.unwaxed": "Unwaxed",

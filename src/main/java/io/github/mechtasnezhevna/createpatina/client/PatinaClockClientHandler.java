@@ -7,8 +7,10 @@ import net.createmod.catnip.gui.ScreenOpener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -46,12 +48,19 @@ public final class PatinaClockClientHandler {
             return;
         }
 
+        boolean copperTableCloth =
+                PatinaClockItem.isCopperTableCloth(event.getLevel().getBlockState(event.getPos()));
+        if (!copperTableCloth && PatinaClockItem.isDepleted(event.getItemStack())) {
+            showNeedChargeMessage(event.getEntity());
+            return;
+        }
+
         heldTicks = 0;
         heldPos = event.getPos().immutable();
         heldFace = event.getHitVec().getDirection();
         heldHand = event.getHand();
         heldShift = event.getEntity().isShiftKeyDown();
-        heldIsCopperTableCloth = PatinaClockItem.isCopperTableCloth(event.getLevel().getBlockState(event.getPos()));
+        heldIsCopperTableCloth = copperTableCloth;
     }
 
     // verified: NeoForge 21.1.228 ClientTickEvent.Post source, 2026-07-26
@@ -75,6 +84,11 @@ public final class PatinaClockClientHandler {
         }
 
         if (!minecraft.options.keyUse.isDown()) {
+            if (PatinaClockItem.isDepleted(heldStack)) {
+                showNeedChargeMessage(minecraft.player);
+                cancel();
+                return;
+            }
             int row = heldIsCopperTableCloth && !heldShift
                     ? PatinaClockActionPayload.PLACE_ON_TABLE_ROW
                     : PatinaClockActionPayload.SHORT_ACTION_ROW;
@@ -94,10 +108,21 @@ public final class PatinaClockClientHandler {
             return;
         }
 
+        if (!heldIsCopperTableCloth && PatinaClockItem.isDepleted(heldStack)) {
+            showNeedChargeMessage(minecraft.player);
+            cancel();
+            return;
+        }
+
         ScreenOpener.open(new PatinaClockValueSettingsScreen(
                 heldPos, heldFace, patinaBlock.getType()
         ));
         cancel();
+    }
+
+    private static void showNeedChargeMessage(Player player) {
+        player.displayClientMessage(
+                Component.translatable("message.createpatina.patina_clock.need_charge"), true);
     }
 
     private static void cancel() {

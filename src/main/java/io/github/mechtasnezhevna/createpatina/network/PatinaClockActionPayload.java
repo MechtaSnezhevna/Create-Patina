@@ -5,6 +5,7 @@ import io.github.mechtasnezhevna.createpatina.item.PatinaClockItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -56,6 +57,11 @@ public record PatinaClockActionPayload(BlockPos pos, int row, int value, Directi
         }
 
         if (payload.row() == SHORT_ACTION_ROW) {
+            if (PatinaClockItem.isDepleted(itemStack)) {
+                player.displayClientMessage(
+                        Component.translatable("message.createpatina.patina_clock.need_charge"), true);
+                return;
+            }
             PatinaClockItem.applyShortAction(player, payload.pos(), itemStack);
             return;
         }
@@ -65,6 +71,11 @@ public record PatinaClockActionPayload(BlockPos pos, int row, int value, Directi
             return;
         }
 
+        if (PatinaClockItem.isDepleted(itemStack)) {
+            player.displayClientMessage(
+                    Component.translatable("message.createpatina.patina_clock.need_charge"), true);
+            return;
+        }
         PatinaClockItem.applySelectedState(
                 player, payload.pos(), itemStack, payload.row(), payload.value()
         );

@@ -8,13 +8,16 @@ import io.github.mechtasnezhevna.createpatina.util.WeatheringType;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -22,11 +25,99 @@ import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 public class PatinaClockItem extends Item {
+
+    public static final int MAX_DURABILITY = 256;
+
+    /**
+     * Durability restored by one 100 mB fill of water or honey. A full recharge cycle
+     * (100 mB of water, then 100 mB of honey) therefore restores 128 durability.
+     */
+    public static final int CHARGE_PER_FILL = 64;
+    public static final int WATER_CHARGE_AMOUNT = 100;
+    public static final int HONEY_CHARGE_AMOUNT = 100;
+
+    /**
+     * Custom-data key marking a clock that has already been filled with water and is
+     * therefore ready for the honey fill of the fixed water-then-honey cycle.
+     */
+    private static final String CLOCK_PRIMED_KEY = "createpatina:clock_primed";
+
+    /**
+     * Whether the clock is empty (0 durability remaining). An empty clock is not destroyed
+     * like other items - it behaves like an elytra and simply cannot be used until it is
+     * recharged by filling it with water and honey.
+     */
+    public static boolean isDepleted(ItemStack stack) {
+        return stack.getDamageValue() >= stack.getMaxDamage();
+    }
+
+    /**
+     * Whether the clock has been filled with water (100 mB) and is ready for the honey
+     * fill of the fixed water-then-honey recharge cycle.
+     */
+    public static boolean isPrimed(ItemStack stack) {
+        CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+        return data.copyTag().getBoolean(CLOCK_PRIMED_KEY);
+    }
+
+    public static void setPrimed(ItemStack stack, boolean primed) {
+        if (primed) {
+            CustomData.update(DataComponents.CUSTOM_DATA, stack,
+                    tag -> tag.putBoolean(CLOCK_PRIMED_KEY, true));
+        } else {
+            CustomData.update(DataComponents.CUSTOM_DATA, stack,
+                    tag -> tag.remove(CLOCK_PRIMED_KEY));
+        }
+    }
+
+    /**
+     * Applies one 100 mB fill of water or honey to a recharged clock, enforcing the fixed
+     * order: water on a dry clock restores 64 durability and primes it; honey on a primed
+     * clock restores another 64 and un-primes it. Every other combination (honey on a dry
+     * clock, water on a wet clock) does nothing - the spout skips those fills entirely, so
+     * no fluid is consumed. The output receives the input's components, so enchantments and
+     * other data survive the fill.
+     */
+    public static void applyRecharge(ItemStack input, ItemStack output, boolean water, boolean honey) {
+        boolean primed = isPrimed(input);
+        int newDamage = input.getDamageValue();
+        if (water && !primed) {
+            newDamage -= CHARGE_PER_FILL;
+            primed = true;
+        } else if (honey && primed) {
+            newDamage -= CHARGE_PER_FILL;
+            primed = false;
+        }
+        output.applyComponents(input.getComponents());
+        output.setDamageValue(Math.max(0, newDamage));
+        setPrimed(output, primed);
+    }
+
+    /**
+     * Whether a 100 mB fill of water (or honey) would actually restore durability to this
+     * clock, mirroring applyRecharge: water only helps a dry, not-full clock; honey only
+     * helps a primed, not-full clock. The spout skips fills that would not change the
+     * clock, so wrong-order or pointless fills never waste fluid.
+     */
+    public static boolean canRecharge(ItemStack stack, boolean water) {
+        return (isPrimed(stack) == !water) && stack.getDamageValue() > 0;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+        if (canRecharge(stack, false)) {
+            tooltipComponents.add(Component.translatable("message.createpatina.patina_clock.next_honey"));
+        }
+    }
 
     private static final WeatheringType[][] SETTINGS = {
             {
@@ -155,8 +246,25 @@ public class PatinaClockItem extends Item {
     }
 
     private static void damageClock(ServerPlayer player, ItemStack itemStack) {
-        itemStack.hurtAndBreak(1, player.serverLevel(), player,
-                item -> player.onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
+        if (player.hasInfiniteMaterials()) {
+            return;
+        }
+        // Manually applied instead of hurtAndBreak so that reaching 0 durability never
+        // destroys the clock (elytra behaviour); the damage is simply capped at max.
+        if (itemStack.getDamageValue() < itemStack.getMaxDamage()) {
+            itemStack.setDamageValue(itemStack.getDamageValue() + 1);
+        }
+    }
+
+    /**
+     * Like the elytra, the Patina Clock is never destroyed by the vanilla damage pipeline:
+     * external damage stops one point short of the maximum, so an empty clock survives and
+     * can simply be recharged.
+     */
+    @Override
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+        int remaining = stack.getMaxDamage() - stack.getDamageValue();
+        return Math.min(amount, Math.max(remaining - 1, 0));
     }
 
     private static Optional<BlockState> findStateForType(BlockState state, WeatheringType targetType) {

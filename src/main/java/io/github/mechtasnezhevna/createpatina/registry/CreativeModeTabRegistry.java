@@ -50,6 +50,16 @@ public class CreativeModeTabRegistry {
             }
             e.remove(new ItemStack(ItemRegistry.INCOMPLETE_PATINA_CLOCK.asItem()),
                     CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+
+            // Like Create's backtank (which starts without air), the Patina Clock's base
+            // components are maxed out so crafted clocks and /give start empty. The creative
+            // inventory instead shows a fully charged clock.
+            e.remove(new ItemStack(ItemRegistry.PATINA_CLOCK.asItem()),
+                    CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            ItemStack fullClock = new ItemStack(ItemRegistry.PATINA_CLOCK.asItem());
+            fullClock.setDamageValue(0);
+            e.accept(fullClock, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+
             insertBefore(e, BlockRegistry.ITEM_DRAIN_SET.getEntry(WeatheringType.EXPOSED), AllBlocks.ITEM_DRAIN);
             insertBefore(e, BlockRegistry.MECHANICAL_PUMP_SET.getEntry(WeatheringType.EXPOSED), AllBlocks.MECHANICAL_PUMP);
             insertBefore(e, BlockRegistry.FLUID_PIPE_SET.getEntry(WeatheringType.EXPOSED), AllBlocks.FLUID_PIPE);

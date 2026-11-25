@@ -3,6 +3,7 @@ package io.github.mechtasnezhevna.createpatina.registry.DataGen.recipe;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.api.data.recipe.FillingRecipeGen;
 import io.github.mechtasnezhevna.createpatina.CreatePatina;
+import io.github.mechtasnezhevna.createpatina.item.PatinaClockItem;
 import io.github.mechtasnezhevna.createpatina.registry.ItemRegistry;
 import io.github.mechtasnezhevna.createpatina.registry.util.PatinaSet;
 import io.github.mechtasnezhevna.createpatina.util.WeatheringType;
@@ -34,6 +35,7 @@ public final class PatinaFillingRecipeGen extends FillingRecipeGen {
             addHoneyRecipes(set);
         });
         addArmorBacktankRecipes();
+        addPatinaClockRechargeRecipes();
     }
 
     private void addWaterRecipes(PatinaSet set) {
@@ -130,6 +132,27 @@ public final class PatinaFillingRecipeGen extends FillingRecipeGen {
             String inputPath = BuiltInRegistries.ITEM.getKey(input.asItem()).getPath();
             addHoneyRecipe(inputPath + "_wax_on", input, output);
         }
+    }
+
+    /**
+     * Recharge recipes for the Patina Clock. The recipes only act as a trigger for the
+     * spout/basin: the durability transfer itself is applied by the filling mixins
+     * (FillingBySpoutMixin/RecipeApplierMixin), which carry the input clock's components
+     * and damage over to the fresh recipe output.
+     */
+    private void addPatinaClockRechargeRecipes() {
+        ItemLike clock = ItemRegistry.PATINA_CLOCK.asItem();
+
+        // verified: Create 6.0.10 FillingRecipeGen/ProcessingRecipeBuilder, 2026-08-01
+        create(CreatePatina.asResource("water/createpatina/patina_clock_charge"), builder -> builder
+                .require(Fluids.WATER, PatinaClockItem.WATER_CHARGE_AMOUNT)
+                .require(clock)
+                .output(clock));
+
+        create(CreatePatina.asResource("honey/createpatina/patina_clock_charge"), builder -> builder
+                .require(Tags.Fluids.HONEY, PatinaClockItem.HONEY_CHARGE_AMOUNT)
+                .require(clock)
+                .output(clock));
     }
 
     private static ItemLike backtankItem(WeatheringType type) {

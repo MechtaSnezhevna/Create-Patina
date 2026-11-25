@@ -24,14 +24,14 @@ This provides a realistic and immersive machine-building experience!
 
 ### New Items
 
-- **Patina Clock**: `Right-click` to advance an unwaxed block to the next weathering stage, `hold right-click` to select any weathering stage via a dashboard interface. It has `256` durability (each state change costs 1 point, not consumed in Creative) and is craftable in Survival.
+- **Patina Clock**: `Right-click` to advance an unwaxed block to the next weathering stage, `hold right-click` to select any weathering stage via a dashboard interface. It has `256` durability. Filling it with `100 mB of Water` then with `100 mB of Honey` helps restore `128` durability.
 
 ### New Recipes
 
 - **Turning blocks into their next weathering stage** by `filling with water` or `bulk washing`.
 - **Waxing blocks** by `filling with honey` or `bulk waxing (fan with honey fluid)`.
 - **Unwaxing/Scraping blocks** by `using a deployer with an axe or sandpaper` or holding `sandpaper` in your hand and using it on them, just like polishing rough rose quartz.
-- **Assembling the Patina Clock** by Sequenced Assembly: a `Deployer` installs a `Precision Mechanism`, `Copper Sheet` and `Honeycomb` onto a `Clock`.
+- **Assembling the Patina Clock** by Sequenced Assembly: a `Deployer` installs a `Precision Mechanism`, `Copper Sheet` and `Honeycomb` onto a `Clock`, restoring durability by filling with water and honey.
 
 ### New Tags
 

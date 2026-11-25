@@ -241,6 +241,11 @@
   "item.createpatina.patina_clock.tooltip.behaviour1": "将其推进到下一_氧化_阶段",
   "item.createpatina.patina_clock.tooltip.condition2": "按住右击时",
   "item.createpatina.patina_clock.tooltip.behaviour2": "打开_氧化状态界面_，选择_氧化_与_涂蜡_状态",
+  "item.createpatina.patina_clock.tooltip.condition3": "耐久耗尽时",
+  "item.createpatina.patina_clock.tooltip.behaviour3": "它不会损坏；依次注入 _100mB 水_、再注入 _100mB 蜂蜜_ 可恢复 _128 点耐久_",
+
+  "message.createpatina.patina_clock.need_charge": "铜锈时钟耐久不足！请依次注入 100mB 水与 100mB 蜂蜜以恢复耐久。",
+  "message.createpatina.patina_clock.next_honey": "下一步：注入 100mB 蜂蜜",
 
   "gui.createpatina.patina_clock.title": "调整氧化状态",
   "gui.createpatina.patina_clock.unwaxed": "未涂蜡",
