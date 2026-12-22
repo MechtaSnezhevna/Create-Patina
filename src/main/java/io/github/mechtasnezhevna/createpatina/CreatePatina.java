@@ -50,6 +50,7 @@ public class CreatePatina {
         BlockEntityRegistry.register();
         BlockRegistry.register();
         DefaultPatinaSets.register();
+        io.github.mechtasnezhevna.createpatina.sound.PatinaSoundEvents.init();
 
         modEventBus.addListener(CreativeModeTabRegistry::editPatinaTab);
         modEventBus.addListener(EventPriority.HIGHEST, PatinaDataGen::gatherDataHighPriority);

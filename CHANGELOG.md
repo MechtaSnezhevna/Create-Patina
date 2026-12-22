@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+#### Sounds
+
+- **Weathered steam whistle sounds**: Steam whistles variants now use stage-specific whistle audio.
+
 #### Configs
 
 - **Enable Oxidized Component Stress Penalty**: If true, weathering variants of the Mechanical Pump consume more stress and push fluids less far, and weathering variants of the Steam Engine generate less stress, scaling with their oxidation stage. Per-stage values are stored in the server config, with the unaffected reference shown in each config tooltip.

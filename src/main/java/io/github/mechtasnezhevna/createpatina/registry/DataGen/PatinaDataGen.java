@@ -3,6 +3,7 @@ package io.github.mechtasnezhevna.createpatina.registry.DataGen;
 import io.github.mechtasnezhevna.createpatina.CreatePatina;
 import io.github.mechtasnezhevna.createpatina.registry.PatinaTagRegistry;
 import io.github.mechtasnezhevna.createpatina.registry.util.PatinaDataMapProvider;
+import io.github.mechtasnezhevna.createpatina.sound.PatinaSoundEvents;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -27,6 +28,7 @@ public class PatinaDataGen {
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
         generator.addProvider(event.includeServer(), new PatinaDataMapProvider(packOutput, lookupProvider));
+        generator.addProvider(event.includeClient(), new PatinaSoundEvents.SoundsProvider(packOutput));
         PatinaRecipeProvider.registerAllProcessing(
                 generator, packOutput, lookupProvider, event.includeServer()
         );

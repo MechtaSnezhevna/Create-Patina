@@ -1,0 +1,242 @@
+{
+    "exposed_whistle_high": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_high_exposed"
+            }
+        ]
+    },
+    "exposed_whistle": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_exposed"
+            }
+        ]
+    },
+    "exposed_whistle_low": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_low_exposed"
+            }
+        ]
+    },
+    "exposed_chiff": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:chiff_exposed"
+            }
+        ]
+    },
+    "exposed_train": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_exposed"
+            }
+        ]
+    },
+    "exposed_train_low": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_low_exposed"
+            }
+        ]
+    },
+    "exposed_train_manual": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_exposed"
+            }
+        ]
+    },
+    "exposed_train_manual_low": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_low_exposed"
+            }
+        ]
+    },
+    "exposed_train_manual_end": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_end_exposed"
+            }
+        ]
+    },
+    "exposed_train_manual_low_end": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_low_end_exposed"
+            }
+        ]
+    },
+    "weathered_whistle_high": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_high_weathered"
+            }
+        ]
+    },
+    "weathered_whistle": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_weathered"
+            }
+        ]
+    },
+    "weathered_whistle_low": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_low_weathered"
+            }
+        ]
+    },
+    "weathered_chiff": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:chiff_weathered"
+            }
+        ]
+    },
+    "weathered_train": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_weathered"
+            }
+        ]
+    },
+    "weathered_train_low": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_low_weathered"
+            }
+        ]
+    },
+    "weathered_train_manual": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_weathered"
+            }
+        ]
+    },
+    "weathered_train_manual_low": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_low_weathered"
+            }
+        ]
+    },
+    "weathered_train_manual_end": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_end_weathered"
+            }
+        ]
+    },
+    "weathered_train_manual_low_end": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_low_end_weathered"
+            }
+        ]
+    },
+    "oxidized_whistle_high": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_high_oxidized"
+            }
+        ]
+    },
+    "oxidized_whistle": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_oxidized"
+            }
+        ]
+    },
+    "oxidized_whistle_low": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_low_oxidized"
+            }
+        ]
+    },
+    "oxidized_chiff": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:chiff_oxidized"
+            }
+        ]
+    },
+    "oxidized_train": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_oxidized"
+            }
+        ]
+    },
+    "oxidized_train_low": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_low_oxidized"
+            }
+        ]
+    },
+    "oxidized_train_manual": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_oxidized"
+            }
+        ]
+    },
+    "oxidized_train_manual_low": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_low_oxidized"
+            }
+        ]
+    },
+    "oxidized_train_manual_end": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_end_oxidized"
+            }
+        ]
+    },
+    "oxidized_train_manual_low_end": {
+        "sounds": [
+            {
+                "type": "file",
+                "name": "createpatina:whistle_train_manual_low_end_oxidized"
+            }
+        ]
+    }
+}

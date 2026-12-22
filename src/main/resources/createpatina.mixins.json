@@ -18,6 +18,7 @@
     "SteamEngineBlockEntityMixin",
     "WhistleBlockUsageMixin",
     "WhistleExtenderBlockMixin",
+    "accessor.ArrivalSoundQueueAccessor",
     "accessor.FluidTankBlockEntityAccessor",
     "accessor.FluidTankBlockEntityInvoker",
     "accessor.HosePulleyBlockEntityAccessor",
@@ -57,6 +58,10 @@
     "render.SteamEngineBlockEntityMixin"
   ],
   "client": [
+    "render.ArrivalSoundQueueWhistleMixin",
+    "render.TrainWhistleStageMixin",
+    "render.WhistleTrainSoundsMixin",
+    "render.WhistleBlockEntityRenderer",
     "accessor.AbstractBlockEntityVisualAccessor",
     "render.AbstractPulleyRendererMixin",
     "render.FluidTankCTBehaviourMixin",
