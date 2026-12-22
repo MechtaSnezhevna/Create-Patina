@@ -1,4 +1,4 @@
-package io.github.mechtasnezhevna.createpatina.mixin;
+package io.github.mechtasnezhevna.createpatina.mixin.interaction;
 
 import com.simibubi.create.content.logistics.packager.PackagerBlock;
 import io.github.mechtasnezhevna.createpatina.registry.BlockRegistry;

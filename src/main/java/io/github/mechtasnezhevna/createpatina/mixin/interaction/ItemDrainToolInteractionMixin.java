@@ -1,4 +1,4 @@
-package io.github.mechtasnezhevna.createpatina.mixin;
+package io.github.mechtasnezhevna.createpatina.mixin.interaction;
 
 import com.simibubi.create.content.fluids.drain.ItemDrainBlock;
 import net.minecraft.core.BlockPos;
@@ -55,5 +55,3 @@ public abstract class ItemDrainToolInteractionMixin {
         }
     }
 }
-
-

@@ -1,4 +1,4 @@
-package io.github.mechtasnezhevna.createpatina.mixin.render;
+package io.github.mechtasnezhevna.createpatina.mixin.world;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -11,6 +11,11 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
+/**
+ * Keeps the block entity when a block is swapped to a weathering variant: the swap is a plain
+ * block change, so {@code LevelChunk#setBlockState} would otherwise drop the existing
+ * block entity. The entity is kept only when it is still valid for the new state.
+ */
 @Mixin(LevelChunk.class)
 public class LevelChunkMixin {
 
