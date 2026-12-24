@@ -33,6 +33,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+#### Blocks
+
+- When `Weather Whole Fluid Tank with Tools` is on, breaking a big fluid tank scraped from a big exposed fluid tank causes texture bug, which is now fixed.
+
 #### Interactions
 
 - Stock links can now interact normally with packager.
