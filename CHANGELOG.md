@@ -21,15 +21,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Fan processing catalyst tags**: `#createpatina:fan_processing_catalysts/honeying` (block and fluid tags) now drive bulk-waxing fan detection, mirroring Create's `#create:fan_processing_catalysts/*`. Honey fluids are still catalysts by default; ordinary blocks such as `minecraft:honey_block` (also added to `#create:fan_transparent`) and other fluids can now act as catalysts through the tags.
 
+#### Jade
+
+- **Jade plugin config entry label**: the `Encased Pipe Weathering` provider now shows a localized name in Jade's plugin config list.
+
 ### Changed
 
 #### Items
 
 - **Patina Clock starts empty and is recharged by filling**: Fill it with `100 mB of Water` then with `100 mB of Honey` helps restore `128` durability.
-
-#### Configs
-
-- **Deduplicated oxidation-penalty tooltips**: the per-stage tooltip text for the pump stress/head and steam engine stress values now comes from shared comment templates, so the repeated "applies only while Enable Oxidized Component Stress Penalty is true" reminder is maintained in one place.
 
 ### Fixed
 
