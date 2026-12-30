@@ -151,6 +151,25 @@ public final class OxidizeUtil {
                 throw new IllegalStateException("Replacement state " + finalState
                         + " did not create a BlockEntity at " + pos);
             }
+            /*
+             * The client also predicts the single-block replacement when whole-tank tools are
+             * disabled. For the final transition to Create's tank that prediction can create the
+             * Patina tank type even though the server, using the same target state, creates
+             * Create's declared FLUID_TANK type. Type-keyed BE updates then never reach the
+             * predicted client BE. Recreate only the mismatched client-side prediction with the
+             * type declared by the target block; the server keeps its original behaviour and no
+             * other block parts are touched.
+             */
+            if (level.isClientSide && newBE instanceof FluidTankBlockEntity predictedTank
+                    && finalState.getBlock() instanceof FluidTankBlock targetTank
+                    && predictedTank.getType() != targetTank.getBlockEntityType()) {
+                BlockEntity corrected = targetTank.getBlockEntityType().create(pos, finalState);
+                if (corrected instanceof FluidTankBlockEntity) {
+                    level.removeBlockEntity(pos);
+                    level.getChunkAt(pos).addAndRegisterBlockEntity(corrected);
+                    newBE = corrected;
+                }
+            }
             if (newBE.getClass() != oldBE.getClass()) {
                 restoreOriginalBlockEntity(
                         level, pos, stateToRestore, oldBE, blockEntityData, replacingFluidTank

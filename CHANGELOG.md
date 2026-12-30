@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 1.1.3 - 2026.12.25
+## 1.1.3 - 2026.12.30
 
 ### Added
 
@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Blocks
 
 - When `Weather Whole Fluid Tank with Tools` is on, breaking a big fluid tank scraped from a big exposed fluid tank causes texture bug, which is now fixed.
+- When `Weather Whole Fluid Tank with Tools` is off, scraping a big exposed fluid tank fails to get a big normal tank, which is now fixed.
 
 #### Interactions
 
